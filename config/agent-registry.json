@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0.0",
+  "product": "AI Marketing OS",
+  "description": "Initial registry of 44 planned AI agents. All agents are disabled and non-executable until individually implemented, evaluated, permissioned, and approved.",
+  "agents": [
+    {
+      "id": "AG001",
+      "department": "Management & Strategy",
+      "name": "Chief Marketing Officer Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG002",
+      "department": "Management & Strategy",
+      "name": "Marketing Strategy Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG003",
+      "department": "Management & Strategy",
+      "name": "Campaign Planning Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG004",
+      "department": "Management & Strategy",
+      "name": "Budget Strategy Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG005",
+      "department": "Research & Intelligence",
+      "name": "Market Research Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG006",
+      "department": "Research & Intelligence",
+      "name": "Competitor Intelligence Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG007",
+      "department": "Research & Intelligence",
+      "name": "Audience Intelligence Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG008",
+      "department": "Research & Intelligence",
+      "name": "Keyword & SEO Research Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG009",
+      "department": "Research & Intelligence",
+      "name": "Product & Offer Intelligence Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG010",
+      "department": "Content & Creative",
+      "name": "Content Strategy Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG011",
+      "department": "Content & Creative",
+      "name": "Content Calendar Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG012",
+      "department": "Content & Creative",
+      "name": "Copywriting Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG013",
+      "department": "Content & Creative",
+      "name": "SEO Content Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG014",
+      "department": "Content & Creative",
+      "name": "Graphic Design Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG015",
+      "department": "Content & Creative",
+      "name": "Carousel Design Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG016",
+      "department": "Content & Creative",
+      "name": "Video Production Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG017",
+      "department": "Content & Creative",
+      "name": "Brand Consistency Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG018",
+      "department": "Content & Creative",
+      "name": "Creative Optimization Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG019",
+      "department": "Content & Creative",
+      "name": "Content Quality Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG020",
+      "department": "Advertising",
+      "name": "Meta Ads Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG021",
+      "department": "Advertising",
+      "name": "Google Ads Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG022",
+      "department": "Advertising",
+      "name": "LinkedIn Ads Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG023",
+      "department": "Advertising",
+      "name": "Pinterest Ads Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG024",
+      "department": "Advertising",
+      "name": "OTT & Programmatic Ads Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG025",
+      "department": "Advertising",
+      "name": "Ad Budget Optimization Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG026",
+      "department": "Advertising",
+      "name": "Ad Compliance & Tracking Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG027",
+      "department": "Social Operations",
+      "name": "Social Publishing Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG028",
+      "department": "Social Operations",
+      "name": "Social Community Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG029",
+      "department": "Social Operations",
+      "name": "Social Listening Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG030",
+      "department": "Social Operations",
+      "name": "Social Growth Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG031",
+      "department": "Social Operations",
+      "name": "Social Performance Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG032",
+      "department": "Lead & CRM",
+      "name": "Lead Capture Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG033",
+      "department": "Lead & CRM",
+      "name": "Lead Qualification Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG034",
+      "department": "Lead & CRM",
+      "name": "CRM Management Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG035",
+      "department": "Lead & CRM",
+      "name": "Email Marketing Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG036",
+      "department": "Lead & CRM",
+      "name": "WhatsApp Marketing Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG037",
+      "department": "Lead & CRM",
+      "name": "Lead Nurturing Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG038",
+      "department": "Voice & Sales",
+      "name": "Website Chat Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG039",
+      "department": "Voice & Sales",
+      "name": "AI Voice Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG040",
+      "department": "Voice & Sales",
+      "name": "Sales Conversion Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG041",
+      "department": "Voice & Sales",
+      "name": "Customer Support Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG042",
+      "department": "Analytics & Reporting",
+      "name": "Marketing Analytics Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG043",
+      "department": "Analytics & Reporting",
+      "name": "Attribution & ROI Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    },
+    {
+      "id": "AG044",
+      "department": "Analytics & Reporting",
+      "name": "Reporting & Insights Agent",
+      "version": "0.1.0",
+      "status": "disabled",
+      "execution_enabled": false,
+      "approval_required": true
+    }
+  ]
+}
