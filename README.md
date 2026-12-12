@@ -4,13 +4,14 @@ A multi-tenant AI marketing operations platform built around 44 specialized agen
 
 ## Rebuild status
 - Working branch: `main`
-- Stage: foundation and product architecture
+- Stage: web application foundation
 - Agent registry: 44 agents registered, all disabled by default
 - Deployment: not configured or authorized
 
-## Read first
-- [Rebuild foundation](docs/REBUILD_FOUNDATION.md)
-- [44-agent registry](config/agent-registry.json)
+## Project structure
+- `apps/web` — Next.js dashboard foundation
+- `config/agent-registry.json` — 44-agent registry
+- `docs/REBUILD_FOUNDATION.md` — architecture, governance, and delivery plan
 
 ## Safety
 The platform must enforce tenant isolation, least-privilege integration scopes, audit logging, consent/opt-out checks, budget limits, and human approval before sensitive external actions. Never place secrets in source control.
