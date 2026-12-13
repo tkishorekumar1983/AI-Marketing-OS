@@ -10,7 +10,13 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "configuration_path": "agents/AG001/config.json",
+      "system_instructions_path": "agents/AG001/system-instructions.md",
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "tools_enabled": [],
+      "external_publishing": false
     },
     {
       "id": "AG002",
