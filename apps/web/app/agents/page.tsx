@@ -1,0 +1,360 @@
+"use client";
+import ProfileMenu from "../../components/profile-menu";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import registry from "../../config/agent-registry.json";
+
+type Agent = {
+  id: string;
+  department: string;
+  name: string;
+  version: string;
+  status: string;
+  execution_enabled: boolean;
+  approval_required: boolean;
+  configuration_path?: string;
+  system_instructions_path?: string;
+  implementation_status?: string;
+  autonomy?: string;
+  tools_enabled?: string[];
+  external_publishing?: boolean;
+};
+
+const agents = registry.agents as Agent[];
+const departments = [...new Set(agents.map((agent) => agent.department))];
+
+function displayValue(value?: string) {
+  if (!value) return "Not specified";
+  return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+export default function AgentsPage() {
+  const [search, setSearch] = useState("");
+  const [department, setDepartment] = useState("All departments");
+  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
+  const detailsRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (selectedAgent) {
+      detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [selectedAgent]);
+
+  const filteredAgents = useMemo(() => {
+    return agents.filter((agent) => {
+      const matchesDepartment = department === "All departments" || agent.department === department;
+      const query = search.trim().toLowerCase();
+      const matchesSearch =
+        !query ||
+        agent.name.toLowerCase().includes(query) ||
+        agent.id.toLowerCase().includes(query) ||
+        agent.department.toLowerCase().includes(query);
+      return matchesDepartment && matchesSearch;
+    });
+  }, [search, department]);
+
+  const activeCount = agents.filter((agent) => agent.execution_enabled).length;
+  const disabledCount = agents.length - activeCount;
+  const approvalCount = agents.filter((agent) => agent.approval_required).length;
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-mark">M</div>
+          <div className="brand-copy">
+            <div className="brand-name">MARKETING OS</div>
+            <div className="brand-sub">INTELLIGENCE PLATFORM</div>
+          </div>
+        </div>
+
+        <div>
+          <div className="nav-label">WORKSPACE</div>
+          <nav className="nav-list">
+            <Link className="nav-item" href="/">
+              <span className="nav-icon">▦</span>
+              <span className="nav-text">Overview</span>
+            </Link>
+            <Link className="nav-item active" href="/agents">
+              <span className="nav-icon">✳</span>
+              <span className="nav-text">AI Agent Hub</span>
+            </Link>
+          </nav>
+        </div>
+
+        <div>
+          <div className="nav-label">GOVERNANCE</div>
+          <div className="sidebar-bottom">
+            <strong>Governance is enabled</strong>
+            <p>Agents remain disabled until individually implemented, validated, permissioned and approved.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main">
+        <header className="topbar">
+          <div className="crumb">
+            Workspace / <span style={{ color: "#e7ebf5" }}>AI Agent Hub</span>
+          </div>
+          <div className="top-right">
+  <span>Development workspace</span>
+  <ProfileMenu />
+  </div>
+        </header>
+
+        <div className="content">
+          <div className="eyebrow">Agent management</div>
+          <div className="page-heading">
+            <div>
+              <h1>AI Agent Hub</h1>
+              <p>Explore, organize and review your platform&apos;s {agents.length} registered marketing agents.</p>
+            </div>
+            <div className="status-pill">
+              <span className="dot" />
+              Safe mode · Execution disabled
+            </div>
+          </div>
+
+          <section className="stats">
+            <div className="panel stat">
+              <div className="stat-top">Registered agents</div>
+              <div className="stat-value">{agents.length}</div>
+              <div className="stat-foot">Across {departments.length} departments</div>
+            </div>
+            <div className="panel stat">
+              <div className="stat-top">Active agents</div>
+              <div className="stat-value">{activeCount}</div>
+              <div className="stat-foot">Execution enabled</div>
+            </div>
+            <div className="panel stat">
+              <div className="stat-top">Disabled agents</div>
+              <div className="stat-value">{disabledCount}</div>
+              <div className="stat-foot">Registered, not executable</div>
+            </div>
+            <div className="panel stat">
+              <div className="stat-top">Approval required</div>
+              <div className="stat-value">{approvalCount}</div>
+              <div className="stat-foot">Governance requirement</div>
+            </div>
+          </section>
+
+          <section className="panel" style={{ marginTop: 18, padding: 18 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+              <input
+                aria-label="Search agents"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search by agent name, ID or department..."
+                style={inputStyle}
+              />
+              <select
+                aria-label="Filter by department"
+                value={department}
+                onChange={(event) => setDepartment(event.target.value)}
+                style={selectStyle}
+              >
+                <option>All departments</option>
+                {departments.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </div>
+
+            <div className="panel-head" style={{ paddingLeft: 0, paddingRight: 0 }}>
+              <h2>Registered agents</h2>
+              <span>Showing {filteredAgents.length} of {agents.length}</span>
+            </div>
+
+            {departments
+              .filter((item) => department === "All departments" || department === item)
+              .map((item) => {
+                const group = filteredAgents.filter((agent) => agent.department === item);
+                if (group.length === 0) return null;
+                return (
+                  <div key={item} style={{ marginBottom: 20 }}>
+                    <div style={{ color: "#aab6ff", fontSize: 12, fontWeight: 700, margin: "15px 0 8px" }}>
+                      {item}
+                      <span style={{ color: "#8994a8", marginLeft: 8 }}>{group.length} agents</span>
+                    </div>
+                    <div className="agent-list">
+                      {group.map((agent) => (
+                        <button
+                          type="button"
+                          key={agent.id}
+                          onClick={() => setSelectedAgent(selectedAgent?.id === agent.id ? null : agent)}
+                          aria-expanded={selectedAgent?.id === agent.id}
+                          style={{
+                            ...agentButtonStyle,
+                            outline: selectedAgent?.id === agent.id ? "1px solid #8585ff" : "none",
+                            borderRadius: 8,
+                            paddingLeft: 10,
+                            paddingRight: 10,
+                          }}
+                        >
+                          <div className="agent-left">
+                            <div className="agent-symbol">✳</div>
+                            <div style={{ textAlign: "left" }}>
+                              <div className="agent-name">{agent.name}</div>
+                              <div className="agent-dept">{agent.id} · Version {agent.version}</div>
+                            </div>
+                          </div>
+                          <span className="agent-state">Registered · Disabled</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+
+            {filteredAgents.length === 0 && (
+              <p style={{ color: "#8994a8", padding: 20 }}>No agents match your search.</p>
+            )}
+          </section>
+
+          {selectedAgent && (
+            <section
+              ref={detailsRef}
+              className="panel"
+              style={{ marginTop: 16, padding: 20, scrollMarginTop: 24 }}
+            >
+              <div className="panel-head" style={{ paddingLeft: 0, paddingRight: 0 }}>
+                <h2>Agent details</h2>
+                <button type="button" onClick={() => setSelectedAgent(null)} style={closeButtonStyle}>
+                  Close
+                </button>
+              </div>
+
+              <h3 style={{ marginTop: 20 }}>{selectedAgent.name}</h3>
+              <p style={{ color: "#8994a8", fontSize: 12 }}>
+                {selectedAgent.id} · {selectedAgent.department}
+              </p>
+
+              <div className="agent-row">
+                <span>Registration status</span>
+                <span className="agent-state">{displayValue(selectedAgent.status)}</span>
+              </div>
+              <div className="agent-row">
+                <span>Implementation status</span>
+                <span>{displayValue(selectedAgent.implementation_status)}</span>
+              </div>
+              <div className="agent-row">
+                <span>Autonomy mode</span>
+                <span>{displayValue(selectedAgent.autonomy)}</span>
+              </div>
+              <div className="agent-row">
+                <span>Execution enabled</span>
+                <strong style={{ color: selectedAgent.execution_enabled ? "#78d9b2" : "#e5b978" }}>
+                  {selectedAgent.execution_enabled ? "Yes" : "No"}
+                </strong>
+              </div>
+              <div className="agent-row">
+                <span>Human approval required</span>
+                <strong style={{ color: "#78d9b2" }}>{selectedAgent.approval_required ? "Yes" : "No"}</strong>
+              </div>
+              <div className="agent-row">
+                <span>External publishing</span>
+                <strong style={{ color: "#e5b978" }}>{selectedAgent.external_publishing ? "Enabled" : "Disabled"}</strong>
+              </div>
+              <div className="agent-row">
+                <span>Tools enabled</span>
+                <span>{selectedAgent.tools_enabled?.length ? selectedAgent.tools_enabled.join(", ") : "None"}</span>
+              </div>
+              <div className="agent-row">
+                <span>Version</span>
+                <span>{selectedAgent.version}</span>
+              </div>
+
+              {(selectedAgent.configuration_path || selectedAgent.system_instructions_path) && (
+                <div style={{ marginTop: 22 }}>
+                  <h3 style={{ fontSize: 14, marginBottom: 10 }}>Configuration files</h3>
+                  {selectedAgent.configuration_path && (
+                    <div className="agent-row">
+                      <span>Agent configuration</span>
+                      <code style={filePathStyle}>{selectedAgent.configuration_path}</code>
+                    </div>
+                  )}
+                  {selectedAgent.system_instructions_path && (
+                    <div className="agent-row">
+                      <span>System instructions</span>
+                      <code style={filePathStyle}>{selectedAgent.system_instructions_path}</code>
+                    </div>
+                  )}
+                  <p style={{ color: "#8994a8", fontSize: 12, marginTop: 10 }}>
+                    Paths identify repository files; this review page does not load or execute their contents.
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          <div className="panel notice">
+            <div className="notice-icon">⚑</div>
+            <div>
+              <strong>Safe mode — agent execution is not available</strong>
+              <p>
+                This page is a registry and review interface only. It does not activate agents, run workflows,
+                publish campaigns, change advertising budgets or contact customers. Sensitive actions will require
+                implemented permissions, validation and human approval.
+              </p>
+            </div>
+          </div>
+
+          <div className="footer-note">AI MARKETING OS · AGENT REGISTRY · DEVELOPMENT ONLY</div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+const inputStyle = {
+  flex: "1 1 280px",
+  minWidth: 0,
+  background: "#090f1e",
+  border: "1px solid rgba(148,163,184,.2)",
+  borderRadius: 9,
+  color: "#edf2ff",
+  padding: "12px 14px",
+  outline: "none",
+};
+
+const selectStyle = {
+  flex: "0 1 250px",
+  minWidth: 0,
+  background: "#090f1e",
+  border: "1px solid rgba(148,163,184,.2)",
+  borderRadius: 9,
+  color: "#edf2ff",
+  padding: "12px 14px",
+};
+
+const agentButtonStyle = {
+  width: "100%",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+  padding: "13px 0",
+  background: "transparent",
+  color: "inherit",
+  border: 0,
+  borderBottom: "1px solid rgba(148,163,184,.09)",
+  cursor: "pointer",
+  textAlign: "left" as const,
+};
+
+const closeButtonStyle = {
+  background: "#182238",
+  color: "#dce2ff",
+  border: "1px solid rgba(148,163,184,.2)",
+  borderRadius: 8,
+  padding: "7px 12px",
+  cursor: "pointer",
+};
+
+const filePathStyle = {
+  color: "#aab6ff",
+  background: "rgba(10,15,30,.7)",
+  border: "1px solid rgba(148,163,184,.15)",
+  borderRadius: 6,
+  padding: "5px 8px",
+  fontSize: 12,
+  overflowWrap: "anywhere" as const,
+};
