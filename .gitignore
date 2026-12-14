@@ -4,8 +4,15 @@ out/
 dist/
 build/
 coverage/
+
+# Environment secrets
 .env
 .env.*
 !.env.example
+
+# Logs and OS files
 *.log
 .DS_Store
+
+# Vercel
+.vercel/
