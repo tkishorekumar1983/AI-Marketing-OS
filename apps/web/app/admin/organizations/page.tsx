@@ -38,6 +38,7 @@ const cellStyle: CSSProperties = {
 export default function OrganizationManagementPage() {
   const [data, setData] = useState<Overview>({ organizations: [], memberships: [], profiles: [] });
   const [selectedOrganization, setSelectedOrganization] = useState("");
+  const [filterOrganization, setFilterOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [newRole, setNewRole] = useState("manager");
   const [search, setSearch] = useState("");
@@ -72,14 +73,14 @@ export default function OrganizationManagementPage() {
   const visibleMemberships = useMemo(() => {
     const query = search.trim().toLowerCase();
     return data.memberships
-      .filter((membership) => !selectedOrganization || membership.organization_id === selectedOrganization)
+      .filter((membership) => !filterOrganization || membership.organization_id === filterOrganization)
       .filter((membership) => {
         if (!query) return true;
         const profile = profileById.get(membership.user_id);
         return (profile?.email || "").toLowerCase().includes(query) ||
           (profile?.display_name || "").toLowerCase().includes(query);
       });
-  }, [data.memberships, profileById, search, selectedOrganization]);
+  }, [data.memberships, profileById, search, filterOrganization]);
 
   async function assignExistingUser(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -202,7 +203,7 @@ export default function OrganizationManagementPage() {
               <button type="button" onClick={() => void load()} disabled={loading} style={subtleButtonStyle}>{loading ? "Refreshing…" : "Refresh"}</button>
             </div>
             <div style={{ padding: 16, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <select aria-label="Filter organization" style={{ ...fieldStyle, maxWidth: 300 }} value={selectedOrganization} onChange={(event) => setSelectedOrganization(event.target.value)}>
+              <select aria-label="Filter organization" style={{ ...fieldStyle, maxWidth: 300 }} value={filterOrganization} onChange={(event) => setFilterOrganization(event.target.value)}>
                 <option value="">All organizations</option>
                 {data.organizations.map((organization) => <option key={organization.id} value={organization.id}>{organization.name}</option>)}
               </select>
