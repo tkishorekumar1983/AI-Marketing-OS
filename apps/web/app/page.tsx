@@ -27,6 +27,7 @@ export default function Home() {
           <nav className="nav-list">
             <a className="nav-item active" href="#"><span className="nav-icon">▦</span><span className="nav-text">Overview</span></a>
             <a className="nav-item" href="/agents"><span className="nav-icon">✳</span><span className="nav-text">AI Agent Hub</span></a>
+            <a className="nav-item" href="/admin/organizations"><span className="nav-icon">▦</span><span className="nav-text">Organizations & Users</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">◫</span><span className="nav-text">Campaigns</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">▤</span><span className="nav-text">Content Studio</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">◈</span><span className="nav-text">Leads & CRM</span></a>
