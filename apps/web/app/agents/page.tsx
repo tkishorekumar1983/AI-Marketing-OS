@@ -79,6 +79,10 @@ export default function AgentsPage() {
               <span className="nav-icon">✳</span>
               <span className="nav-text">AI Agent Hub</span>
             </Link>
+            <Link className="nav-item" href="/admin/organizations">
+              <span className="nav-icon">▦</span>
+              <span className="nav-text">Organizations & Users</span>
+            </Link>
           </nav>
         </div>
 
