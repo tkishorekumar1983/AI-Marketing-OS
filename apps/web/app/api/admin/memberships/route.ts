@@ -10,13 +10,6 @@ export async function POST(request: Request) {
   const access = await requirePlatformSuperAdmin();
   if ("response" in access) return access.response;
 
-  if (process.env.ADMIN_MEMBERSHIP_WRITES_ENABLED !== "true") {
-    return NextResponse.json(
-      { error: "Membership writes are disabled until the target database and environment are explicitly approved." },
-      { status: 503 },
-    );
-  }
-
   let body: { email?: unknown; organizationId?: unknown; role?: unknown };
   try {
     body = await request.json();
@@ -65,6 +58,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: detail, code: "MEMBERSHIP_EXISTS", membershipId: existing.id }, { status: 409 });
   }
 
+  if (process.env.ADMIN_MEMBERSHIP_WRITES_ENABLED !== "true") {
+    return NextResponse.json(
+      { error: "Membership writes are disabled until the target database and environment are explicitly approved." },
+      { status: 503 },
+    );
+  }
+
   const { data, error } = await access.admin.rpc("admin_assign_existing_user", {
     p_actor_user_id: access.actor.id,
     p_user_id: user.id,
@@ -82,6 +82,13 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const access = await requirePlatformSuperAdmin();
   if ("response" in access) return access.response;
+
+  if (process.env.ADMIN_MEMBERSHIP_WRITES_ENABLED !== "true") {
+    return NextResponse.json(
+      { error: "Membership writes are disabled until the target database and environment are explicitly approved." },
+      { status: 503 },
+    );
+  }
 
   let body: { membershipId?: unknown; role?: unknown; status?: unknown };
   try {
