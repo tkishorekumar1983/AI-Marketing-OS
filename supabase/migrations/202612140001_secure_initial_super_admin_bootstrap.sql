@@ -134,3 +134,5 @@ revoke all on function public.bootstrap_initial_super_admin(uuid, text, text, te
   from public, anon, authenticated;
 grant execute on function public.bootstrap_initial_super_admin(uuid, text, text, text)
   to service_role;
+
+GRANT USAGE ON SCHEMA private TO authenticated;

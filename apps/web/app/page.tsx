@@ -1,3 +1,4 @@
+import ProfileMenu from "../components/profile-menu";
 const metrics = [
   { label: "Registered AI agents", value: "44", foot: "Across 8 operating teams", icon: "✳" },
   { label: "Active workflows", value: "00", foot: "Execution is disabled by default", icon: "⌘" },
@@ -25,7 +26,7 @@ export default function Home() {
           <div className="nav-label">WORKSPACE</div>
           <nav className="nav-list">
             <a className="nav-item active" href="#"><span className="nav-icon">▦</span><span className="nav-text">Overview</span></a>
-            <a className="nav-item" href="#"><span className="nav-icon">✳</span><span className="nav-text">AI Agent Hub</span></a>
+            <a className="nav-item" href="/agents"><span className="nav-icon">✳</span><span className="nav-text">AI Agent Hub</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">◫</span><span className="nav-text">Campaigns</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">▤</span><span className="nav-text">Content Studio</span></a>
             <a className="nav-item" href="#"><span className="nav-icon">◈</span><span className="nav-text">Leads & CRM</span></a>
@@ -43,7 +44,16 @@ export default function Home() {
         <div className="sidebar-bottom"><strong>Governance is enabled</strong><p>Agents are registered but cannot execute external actions until individually configured and approved.</p></div>
       </aside>
       <main className="main">
-        <header className="topbar"><div className="crumb">Workspace&nbsp; / &nbsp;<span style={{color:"#e7ebf5"}}>Overview</span></div><div className="top-right"><span>Development workspace</span><div className="avatar">AI</div></div></header>
+        <header className="topbar">
+  <div className="crumb">
+    Workspace&nbsp; / &nbsp;
+    <span style={{ color: "#e7ebf5" }}>Overview</span>
+  </div>
+  <div className="top-right">
+    <span>Development workspace</span>
+    <ProfileMenu />
+  </div>
+</header>
         <div className="content">
           <div className="eyebrow">Command center</div>
           <div className="page-heading"><div><h1>Marketing intelligence, unified.</h1><p>Your AI operations overview. Connect a workspace to begin configuring your marketing teams.</p></div><div className="status-pill"><span className="dot"/> Governance controls on</div></div>
