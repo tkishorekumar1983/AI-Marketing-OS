@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import ProfileMenu from "@/components/profile-menu";
 
 type Organization = { id: string; name: string; status?: string; created_at?: string };
@@ -18,19 +18,19 @@ const roles = [
   { value: "viewer", label: "Viewer" },
 ];
 
-const fieldStyle: React.CSSProperties = {
+const fieldStyle: CSSProperties = {
   width: "100%", minWidth: 0, padding: "11px 12px", borderRadius: 8,
   border: "1px solid rgba(148,163,184,.2)", background: "#0b1322",
   color: "#edf2ff", fontSize: 12, outline: "none",
 };
-const buttonStyle: React.CSSProperties = {
+const buttonStyle: CSSProperties = {
   padding: "10px 14px", borderRadius: 8, border: "1px solid rgba(148,163,184,.2)",
   background: "#8b9cff", color: "#090d16", fontSize: 12, fontWeight: 700, cursor: "pointer",
 };
-const subtleButtonStyle: React.CSSProperties = {
+const subtleButtonStyle: CSSProperties = {
   ...buttonStyle, background: "#182238", color: "#dce2ff",
 };
-const cellStyle: React.CSSProperties = {
+const cellStyle: CSSProperties = {
   padding: "13px 14px", borderBottom: "1px solid rgba(148,163,184,.09)",
   textAlign: "left", verticalAlign: "middle", fontSize: 12,
 };
@@ -81,7 +81,7 @@ export default function OrganizationManagementPage() {
       });
   }, [data.memberships, profileById, search, selectedOrganization]);
 
-  async function assignExistingUser(event: React.FormEvent<HTMLFormElement>) {
+  async function assignExistingUser(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selectedOrganization) return;
     setSaving(true);
