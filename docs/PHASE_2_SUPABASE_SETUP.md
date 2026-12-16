@@ -51,3 +51,12 @@ Do not add these development values to Production environment variables. Keep Pr
 - The dashboard remains a static overview until the next integration step.
 - RLS is enabled on the initial identity tables; this is a foundation, not a completed security audit. Add automated allow/deny RLS tests before production use.
 - No SQL has been executed and no Supabase project has been changed by this commit.
+
+## Super Admin organization management API (development Preview only)
+
+The development branch now includes an initial Organization & User Management screen at `/admin/organizations`.
+Its server-side API requires `SUPABASE_SERVICE_ROLE_KEY` in the Vercel Preview environment only. The key must remain server-only and must never use a `NEXT_PUBLIC_` prefix.
+
+The API authenticates the request using the Supabase SSR session, verifies that the signed-in profile has `platform_super_admin`, and only then uses the server-side service client to read organization data or call the existing `admin_assign_existing_user` and `admin_update_membership` RPCs. Duplicate memberships remain rejected; existing memberships must be updated through the protected update operation.
+
+Do not deploy this module against Production or add the development service-role key to Vercel Production variables. Before enabling the screen in a shared database environment, verify the RPC definitions, execute grants, audit-log table, and actual schema against a dedicated development database. The current production database must not be used for untested changes.
