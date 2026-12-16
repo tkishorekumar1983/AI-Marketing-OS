@@ -10,6 +10,13 @@ export async function POST(request: Request) {
   const access = await requirePlatformSuperAdmin();
   if ("response" in access) return access.response;
 
+  if (process.env.ADMIN_MEMBERSHIP_WRITES_ENABLED !== "true") {
+    return NextResponse.json(
+      { error: "Membership writes are disabled until the target database and environment are explicitly approved." },
+      { status: 503 },
+    );
+  }
+
   let body: { email?: unknown; organizationId?: unknown; role?: unknown };
   try {
     body = await request.json();
