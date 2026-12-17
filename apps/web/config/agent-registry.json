@@ -16,7 +16,8 @@
       "implementation_status": "specification_only",
       "autonomy": "recommendation_only",
       "tools_enabled": [],
-      "external_publishing": false
+      "external_publishing": false,
+      "activation_allowed": false
     },
     {
       "id": "AG002",
@@ -25,7 +26,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG003",
@@ -34,7 +40,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG004",
@@ -43,7 +54,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG005",
@@ -52,7 +68,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG006",
@@ -61,7 +82,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG007",
@@ -70,7 +96,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG008",
@@ -79,7 +110,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG009",
@@ -88,7 +124,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG010",
@@ -97,7 +138,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG011",
@@ -106,7 +152,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG012",
@@ -115,7 +166,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG013",
@@ -124,7 +180,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG014",
@@ -133,7 +194,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG015",
@@ -142,7 +208,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG016",
@@ -151,7 +222,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG017",
@@ -160,7 +236,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG018",
@@ -169,7 +250,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG019",
@@ -178,7 +264,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG020",
@@ -187,7 +278,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG021",
@@ -196,7 +292,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG022",
@@ -205,7 +306,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG023",
@@ -214,7 +320,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG024",
@@ -223,7 +334,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG025",
@@ -232,7 +348,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG026",
@@ -241,7 +362,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG027",
@@ -250,7 +376,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG028",
@@ -259,7 +390,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG029",
@@ -268,7 +404,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG030",
@@ -277,7 +418,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG031",
@@ -286,7 +432,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG032",
@@ -295,7 +446,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG033",
@@ -304,7 +460,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG034",
@@ -313,7 +474,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG035",
@@ -322,7 +488,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG036",
@@ -331,7 +502,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG037",
@@ -340,7 +516,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG038",
@@ -349,7 +530,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG039",
@@ -358,7 +544,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG040",
@@ -367,7 +558,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG041",
@@ -376,7 +572,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG042",
@@ -385,7 +586,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG043",
@@ -394,7 +600,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     },
     {
       "id": "AG044",
@@ -403,7 +614,12 @@
       "version": "0.1.0",
       "status": "disabled",
       "execution_enabled": false,
-      "approval_required": true
+      "approval_required": true,
+      "implementation_status": "specification_only",
+      "autonomy": "recommendation_only",
+      "external_publishing": false,
+      "activation_allowed": false,
+      "tools_enabled": []
     }
   ]
 }
