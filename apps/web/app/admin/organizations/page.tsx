@@ -49,7 +49,6 @@ export default function OrganizationManagementPage() {
   const [pending, setPending] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const response = await fetch("/api/admin/overview", { cache: "no-store" });
       const result = await response.json();
@@ -66,7 +65,40 @@ export default function OrganizationManagementPage() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+  let active = true;
+
+  fetch("/api/admin/overview", { cache: "no-store" })
+    .then(async (response) => {
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load organization data.");
+      }
+
+      return result as Overview;
+    })
+    .then((next) => {
+      if (!active) return;
+
+      setData(next);
+      setSelectedOrganization((current) => current || next.organizations[0]?.id || "");
+      setMessage("");
+    })
+    .catch((error) => {
+      if (!active) return;
+
+      setMessage(error instanceof Error ? error.message : "Unable to load organization data.");
+      setMessageKind("error");
+    })
+    .finally(() => {
+      if (active) setLoading(false);
+    });
+
+  return () => {
+    active = false;
+  };
+}, []);
 
   const profileById = useMemo(() => new Map(data.profiles.map((profile) => [profile.id, profile])), [data.profiles]);
   const organizationById = useMemo(() => new Map(data.organizations.map((org) => [org.id, org])), [data.organizations]);
