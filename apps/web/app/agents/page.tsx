@@ -1,8 +1,15 @@
+
 "use client";
+
 import ProfileMenu from "../../components/profile-menu";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import registry from "../../config/agent-registry.json";
+
+type Organization = {
+  id: string;
+  name: string;
+  role: string;
+};
 
 type Agent = {
   id: string;
@@ -12,16 +19,11 @@ type Agent = {
   status: string;
   execution_enabled: boolean;
   approval_required: boolean;
-  configuration_path?: string;
-  system_instructions_path?: string;
-  implementation_status?: string;
-  autonomy?: string;
-  tools_enabled?: string[];
-  external_publishing?: boolean;
+  implementation_status: string;
+  autonomy: string;
+  external_publishing: boolean;
+  activation_allowed: boolean;
 };
-
-const agents = registry.agents as Agent[];
-const departments = [...new Set(agents.map((agent) => agent.department))];
 
 function displayValue(value?: string) {
   if (!value) return "Not specified";
@@ -29,33 +31,144 @@ function displayValue(value?: string) {
 }
 
 export default function AgentsPage() {
-  const [search, setSearch] = useState("");
-  const [department, setDepartment] = useState("All departments");
-  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
-  const detailsRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
+const [organizations, setOrganizations] = useState<Organization[]>([]);
+const [selectedOrganization, setSelectedOrganization] = useState("");
+const [agents, setAgents] = useState<Agent[]>([]);
+const [loadingOrganizations, setLoadingOrganizations] = useState(true);
+const [loadingAgents, setLoadingAgents] = useState(false);
+const [error, setError] = useState("");
+const departments = [...new Set(agents.map((agent) => agent.department))];
+const [search, setSearch] = useState("");
+const [department, setDepartment] = useState("All departments");
+const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
+const detailsRef = useRef<HTMLElement | null>(null);
+
+
+useEffect(() => {
+  let active = true;
+
+  async function loadOrganizations() {
+    try {
+      const response = await fetch("/api/organizations", {
+        cache: "no-store",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load organizations.");
+      }
+
+      if (!active) return;
+
+      const available = (result.organizations ?? []) as Organization[];
+      setOrganizations(available);
+
+      // Automatically select only when there is exactly one organization.
+      if (available.length === 1) {
+        setSelectedOrganization(available[0].id);
+      }
+
+      if (available.length === 0) {
+        setError("You do not have an active organization membership.");
+      }
+    } catch (err) {
+      if (active) {
+        setError(err instanceof Error ? err.message : "Unable to load organizations.");
+      }
+    } finally {
+      if (active) setLoadingOrganizations(false);
+    }
+  }
+
+  void loadOrganizations();
+
+  return () => {
+    active = false;
+  };
+}, []);
+
+useEffect(() => {
+  if (!selectedOrganization) {
+    return;
+  }
+
+  const controller = new AbortController();
+
+  async function loadAgents() {
+    setLoadingAgents(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        `/api/agents?organization_id=${encodeURIComponent(selectedOrganization)}`,
+        {
+          cache: "no-store",
+          signal: controller.signal,
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load agents.");
+      }
+
+      if (result.organization_id !== selectedOrganization) {
+        throw new Error("Organization context mismatch.");
+      }
+
+      if (!controller.signal.aborted) {
+        setAgents(result.agents || []);
+        setSelectedAgent(null);
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        setError(err instanceof Error ? err.message : "Unable to load agents.");
+        setAgents([]);
+        setSelectedAgent(null);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoadingAgents(false);
+      }
+    }
+  }
+
+  void loadAgents();
+
+  return () => {
+    controller.abort();
+  };
+}, [selectedOrganization]);
+
+useEffect(() => {
     if (selectedAgent) {
       detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [selectedAgent]);
 
-  const filteredAgents = useMemo(() => {
-    return agents.filter((agent) => {
-      const matchesDepartment = department === "All departments" || agent.department === department;
-      const query = search.trim().toLowerCase();
-      const matchesSearch =
-        !query ||
-        agent.name.toLowerCase().includes(query) ||
-        agent.id.toLowerCase().includes(query) ||
-        agent.department.toLowerCase().includes(query);
-      return matchesDepartment && matchesSearch;
-    });
-  }, [search, department]);
+const filteredAgents = useMemo(() => {
+  return agents.filter((agent) => {
+    const matchesDepartment =
+      department === "All departments" || agent.department === department;
 
-  const activeCount = agents.filter((agent) => agent.execution_enabled).length;
-  const disabledCount = agents.length - activeCount;
-  const approvalCount = agents.filter((agent) => agent.approval_required).length;
+    const query = search.trim().toLowerCase();
+
+    const matchesSearch =
+      !query ||
+      agent.name.toLowerCase().includes(query) ||
+      agent.id.toLowerCase().includes(query) ||
+      agent.department.toLowerCase().includes(query);
+
+    return matchesDepartment && matchesSearch;
+  });
+}, [agents, search, department]);
+
+const activeCount = agents.filter((agent) => agent.execution_enabled).length;
+const disabledCount = agents.length - activeCount;
+const approvalCount = agents.filter((agent) => agent.approval_required).length;
 
   return (
     <div className="app-shell">
@@ -96,6 +209,7 @@ export default function AgentsPage() {
       </aside>
 
       <main className="main">
+        <div className="content">
         <header className="topbar">
           <div className="crumb">
             Workspace / <span style={{ color: "#e7ebf5" }}>AI Agent Hub</span>
@@ -106,18 +220,73 @@ export default function AgentsPage() {
   </div>
         </header>
 
-        <div className="content">
-          <div className="eyebrow">Agent management</div>
-          <div className="page-heading">
-            <div>
-              <h1>AI Agent Hub</h1>
-              <p>Explore, organize and review your platform&apos;s {agents.length} registered marketing agents.</p>
-            </div>
-            <div className="status-pill">
-              <span className="dot" />
-              Safe mode · Execution disabled
-            </div>
-          </div>
+        <div className="eyebrow">Agent management</div>
+
+<div className="page-heading">
+  <div>
+    <h1>AI Agent Hub</h1>
+    <p>
+      Explore, organize and review your platform&apos;s {agents.length} registered marketing agents.
+    </p>
+  </div>
+
+  <div className="status-pill">
+    <span className="dot" />
+    Safe mode · Execution disabled
+  </div>
+</div>
+
+<section className="panel" style={{ marginTop: 16, padding: 18 }}>
+  <label
+    style={{
+      display: "block",
+      color: "#aab6c8",
+      fontSize: 12,
+      marginBottom: 8,
+    }}
+  >
+    Active organization workspace
+  </label>
+
+  <select
+    aria-label="Select organization"
+    value={selectedOrganization}
+    onChange={(event) => {
+      setSelectedOrganization(event.target.value);
+      setDepartment("All departments");
+      setSearch("");
+      setError("");
+    }}
+    disabled={loadingOrganizations || organizations.length === 0}
+    style={selectStyle}
+  >
+    <option value="">
+      {loadingOrganizations
+        ? "Loading organizations..."
+        : "Select an organization"}
+    </option>
+
+    {organizations.map((organization) => (
+      <option key={organization.id} value={organization.id}>
+        {organization.name} ({displayValue(organization.role)})
+      </option>
+    ))}
+  </select>
+</section>
+
+{error && (
+  <div
+    role="alert"
+    className="panel"
+    style={{
+      marginTop: 14,
+      padding: 14,
+      color: "#fda4af",
+    }}
+  >
+    {error}
+  </div>
+)}
 
           <section className="stats">
             <div className="panel stat">
@@ -208,9 +377,15 @@ export default function AgentsPage() {
                 );
               })}
 
-            {filteredAgents.length === 0 && (
-              <p style={{ color: "#8994a8", padding: 20 }}>No agents match your search.</p>
-            )}
+            {loadingAgents ? (
+  <p style={{ color: "#8994a8", padding: 20 }}>
+    Loading agents...
+  </p>
+) : filteredAgents.length === 0 ? (
+  <p style={{ color: "#8994a8", padding: 20 }}>
+    No agents match your search.
+  </p>
+) : null}
           </section>
 
           {selectedAgent && (
@@ -258,34 +433,10 @@ export default function AgentsPage() {
                 <strong style={{ color: "#e5b978" }}>{selectedAgent.external_publishing ? "Enabled" : "Disabled"}</strong>
               </div>
               <div className="agent-row">
-                <span>Tools enabled</span>
-                <span>{selectedAgent.tools_enabled?.length ? selectedAgent.tools_enabled.join(", ") : "None"}</span>
-              </div>
-              <div className="agent-row">
                 <span>Version</span>
                 <span>{selectedAgent.version}</span>
               </div>
 
-              {(selectedAgent.configuration_path || selectedAgent.system_instructions_path) && (
-                <div style={{ marginTop: 22 }}>
-                  <h3 style={{ fontSize: 14, marginBottom: 10 }}>Configuration files</h3>
-                  {selectedAgent.configuration_path && (
-                    <div className="agent-row">
-                      <span>Agent configuration</span>
-                      <code style={filePathStyle}>{selectedAgent.configuration_path}</code>
-                    </div>
-                  )}
-                  {selectedAgent.system_instructions_path && (
-                    <div className="agent-row">
-                      <span>System instructions</span>
-                      <code style={filePathStyle}>{selectedAgent.system_instructions_path}</code>
-                    </div>
-                  )}
-                  <p style={{ color: "#8994a8", fontSize: 12, marginTop: 10 }}>
-                    Paths identify repository files; this review page does not load or execute their contents.
-                  </p>
-                </div>
-              )}
             </section>
           )}
 
@@ -302,7 +453,7 @@ export default function AgentsPage() {
           </div>
 
           <div className="footer-note">AI MARKETING OS · AGENT REGISTRY · DEVELOPMENT ONLY</div>
-        </div>
+          </div>
       </main>
     </div>
   );
@@ -351,14 +502,4 @@ const closeButtonStyle = {
   borderRadius: 8,
   padding: "7px 12px",
   cursor: "pointer",
-};
-
-const filePathStyle = {
-  color: "#aab6ff",
-  background: "rgba(10,15,30,.7)",
-  border: "1px solid rgba(148,163,184,.15)",
-  borderRadius: 6,
-  padding: "5px 8px",
-  fontSize: 12,
-  overflowWrap: "anywhere" as const,
 };

@@ -93,3 +93,43 @@ def test_departments_require_tenant_context():
     assert response.json()["total_departments"] == 8
 
     app.dependency_overrides.clear()
+
+def test_agent_list_does_not_expose_internal_configuration():
+    app.dependency_overrides.clear()
+    app.dependency_overrides[get_tenant_context] = override_tenant
+
+    response = client.get(
+        "/api/v1/agents",
+        params={"organization_id": ACTIVE_TENANT["organization_id"]},
+    )
+
+    assert response.status_code == 200
+
+    for agent in response.json()["agents"]:
+        assert "configuration_path" not in agent
+        assert "system_instructions_path" not in agent
+        assert "tools_enabled" not in agent
+
+    assert response.json()["total"] == 44
+    app.dependency_overrides.clear()
+
+
+def test_single_agent_does_not_expose_internal_configuration():
+    app.dependency_overrides.clear()
+    app.dependency_overrides[get_tenant_context] = override_tenant
+
+    response = client.get(
+        "/api/v1/agents/AG001",
+        params={"organization_id": ACTIVE_TENANT["organization_id"]},
+    )
+
+    assert response.status_code == 200
+
+    agent = response.json()["agent"]
+
+    assert agent["id"] == "AG001"
+    assert "configuration_path" not in agent
+    assert "system_instructions_path" not in agent
+    assert "tools_enabled" not in agent
+
+    app.dependency_overrides.clear()
