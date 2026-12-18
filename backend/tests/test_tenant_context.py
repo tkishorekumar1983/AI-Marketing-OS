@@ -201,3 +201,30 @@ async def test_supabase_query_uses_user_token_and_active_filters():
     assert request["params"]["user_id"] == f"eq.{USER_ID}"
     assert request["params"]["status"] == "eq.active"
     assert request["params"]["organizations.status"] == "eq.active"
+
+@pytest.mark.asyncio
+async def test_membership_for_different_organization_is_rejected():
+    membership = [dict(ACTIVE_MEMBERSHIP[0])]
+    membership[0]["organization_id"] = (
+        "44444444-4444-4444-4444-444444444444"
+    )
+    FakeAsyncClient.response = FakeResponse(200, membership)
+
+    with pytest.raises(HTTPException) as exc:
+        await context.get_tenant_context(ORG_ID, USER)
+
+    assert exc.value.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_membership_for_different_user_is_rejected():
+    membership = [dict(ACTIVE_MEMBERSHIP[0])]
+    membership[0]["user_id"] = (
+        "55555555-5555-5555-5555-555555555555"
+    )
+    FakeAsyncClient.response = FakeResponse(200, membership)
+
+    with pytest.raises(HTTPException) as exc:
+        await context.get_tenant_context(ORG_ID, USER)
+
+    assert exc.value.status_code == 403

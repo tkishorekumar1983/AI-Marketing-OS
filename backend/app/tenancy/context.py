@@ -84,6 +84,19 @@ async def get_tenant_context(
         )
 
     membership = memberships[0]
+
+    if str(membership.get("user_id")) != str(user_id):
+        raise HTTPException(
+            status_code=403,
+            detail="Membership does not belong to the authenticated user.",
+        )
+
+    if str(membership.get("organization_id")) != str(organization_id):
+        raise HTTPException(
+            status_code=403,
+            detail="Membership does not belong to the requested organization.",
+        )
+
     organization = membership.get("organizations")
 
     if not isinstance(organization, dict):
