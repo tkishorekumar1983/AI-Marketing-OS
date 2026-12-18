@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+﻿from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -7,6 +7,8 @@ from app.approvals.service import (
     calculate_payload_hash,
     create_approval_request,
     validate_approval_decision,
+    require_approval_submission_permission,
+    require_approval_decision_permission,
 )
 
 
@@ -166,4 +168,73 @@ def test_approver_must_match_authenticated_user():
         validate(
             create_request(),
             approver_user_id="different-user",
+        )
+
+import pytest
+
+from app.approvals.service import (
+    ApprovalError,
+    require_approval_submission_permission,
+    require_approval_decision_permission,
+)
+
+
+@pytest.mark.parametrize(
+    "role",
+    ["org_admin", "manager", "member", "viewer"],
+)
+def test_allowed_roles_can_submit_approval_requests(role):
+    require_approval_submission_permission({"role": role})
+
+
+def test_unknown_role_cannot_submit_approval_request():
+    with pytest.raises(ApprovalError):
+        require_approval_submission_permission({"role": "unknown"})
+
+
+def test_only_org_admin_can_decide_approval():
+    require_approval_decision_permission(
+        tenant_context={
+            "user_id": "admin-user",
+            "role": "org_admin",
+        },
+        approver_user_id="admin-user",
+        requesting_user_id="requester-user",
+    )
+
+
+@pytest.mark.parametrize("role", ["manager", "member", "viewer"])
+def test_non_admin_cannot_decide_approval(role):
+    with pytest.raises(ApprovalError):
+        require_approval_decision_permission(
+            tenant_context={
+                "user_id": "other-user",
+                "role": role,
+            },
+            approver_user_id="other-user",
+            requesting_user_id="requester-user",
+        )
+
+
+def test_requester_cannot_decide_own_approval():
+    with pytest.raises(ApprovalError):
+        require_approval_decision_permission(
+            tenant_context={
+                "user_id": "requester-user",
+                "role": "org_admin",
+            },
+            approver_user_id="requester-user",
+            requesting_user_id="requester-user",
+        )
+
+
+def test_approver_must_match_authenticated_tenant_user():
+    with pytest.raises(ApprovalError):
+        require_approval_decision_permission(
+            tenant_context={
+                "user_id": "authenticated-user",
+                "role": "org_admin",
+            },
+            approver_user_id="different-user",
+            requesting_user_id="requester-user",
         )

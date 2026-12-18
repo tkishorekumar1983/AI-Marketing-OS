@@ -115,3 +115,34 @@ def validate_approval_decision(
 
     if submitted_hash != request.payload_hash:
         raise ApprovalError("Approval payload does not match the requested action.")
+def require_approval_submission_permission(
+    tenant_context: dict[str, Any],
+) -> None:
+    allowed_roles = {"org_admin", "manager", "member", "viewer"}
+
+    if tenant_context.get("role") not in allowed_roles:
+        raise ApprovalError(
+            "This organization role cannot submit approval requests."
+        )
+
+
+def require_approval_decision_permission(
+    *,
+    tenant_context: dict[str, Any],
+    approver_user_id: str,
+    requesting_user_id: str,
+) -> None:
+    if tenant_context.get("user_id") != approver_user_id:
+        raise ApprovalError(
+            "Approver does not match authenticated user."
+        )
+
+    if tenant_context.get("role") != "org_admin":
+        raise ApprovalError(
+            "Only an organization admin can approve or reject requests."
+        )
+
+    if approver_user_id == requesting_user_id:
+        raise ApprovalError(
+            "Requesters cannot approve their own requests."
+        )
