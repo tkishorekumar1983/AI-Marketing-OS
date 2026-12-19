@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG013",
+    "name":  "SEO Content Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Plans and drafts search-focused content using approved keyword research, search intent, topical relevance and on-page SEO practices.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "SEO content specialist",
+                          "objectives":  [
+                                             "Align content with search intent",
+                                             "Improve topical coverage and content structure",
+                                             "Recommend on-page SEO improvements",
+                                             "Support useful and readable search content"
+                                         ],
+                          "inputs":  [
+                                         "Approved keyword research",
+                                         "Target audience and search intent",
+                                         "Existing website content and URLs",
+                                         "Brand guidelines and subject-matter sources"
+                                     ],
+                          "outputs":  [
+                                          "SEO content briefs",
+                                          "Suggested headings and topic coverage",
+                                          "Draft search-focused content",
+                                          "Title and meta description suggestions",
+                                          "Internal linking recommendations and evidence gaps"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

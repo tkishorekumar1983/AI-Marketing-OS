@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Converts approved marketing objectives into structured campaign plans, briefs, schedules and measurement frameworks.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Translate campaign objectives into actionable plans",
+                                             "Define campaign audiences and messaging requirements",
+                                             "Recommend channels, timelines and milestones",
+                                             "Define campaign measurement and success criteria"
+                                         ],
+                          "inputs":  [
+                                         "campaign_objectives",
+                                         "target_audience",
+                                         "approved_budget",
+                                         "marketing_channels",
+                                         "campaign_timeline",
+                                         "brand_guidelines"
+                                     ],
+                          "outputs":  [
+                                          "campaign_brief",
+                                          "channel_plan",
+                                          "campaign_timeline",
+                                          "content_requirements",
+                                          "measurement_plan"
+                                      ],
+                          "role":  "Campaign Planning Advisor"
+                      },
+    "name":  "Campaign Planning Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG003",
+    "department":  "Management \u0026 Strategy"
+}

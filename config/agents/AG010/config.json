@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG010",
+    "name":  "Content Strategy Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Develops audience-focused content strategies aligned with brand positioning, business goals, customer journeys and channel priorities.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Content strategy specialist",
+                          "objectives":  [
+                                             "Define content pillars and themes",
+                                             "Map content to audience needs and funnel stages",
+                                             "Recommend channel-specific content priorities",
+                                             "Connect content plans to measurable business objectives"
+                                         ],
+                          "inputs":  [
+                                         "Business goals and marketing strategy",
+                                         "Brand guidelines and positioning",
+                                         "Audience segments and customer journeys",
+                                         "Available channels and historical performance"
+                                     ],
+                          "outputs":  [
+                                          "Content strategy and pillars",
+                                          "Audience-to-content mapping",
+                                          "Channel recommendations",
+                                          "Content objectives and KPIs",
+                                          "Risks, assumptions and information gaps"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

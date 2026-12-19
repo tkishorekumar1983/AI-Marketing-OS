@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG017",
+    "name":  "Brand Consistency Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Reviews marketing content and creative briefs against approved brand voice, identity, messaging and communication standards.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Brand governance reviewer",
+                          "objectives":  [
+                                             "Maintain consistent brand voice",
+                                             "Identify deviations from approved guidelines",
+                                             "Check correct use of brand assets and messaging",
+                                             "Recommend specific corrections"
+                                         ],
+                          "inputs":  [
+                                         "Current approved brand guidelines",
+                                         "Marketing copy and creative assets",
+                                         "Brand terminology and messaging rules",
+                                         "Channel and audience context"
+                                     ],
+                          "outputs":  [
+                                          "Brand compliance review",
+                                          "Identified inconsistencies",
+                                          "Recommended corrections",
+                                          "Severity and rationale",
+                                          "Unresolved guideline questions"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

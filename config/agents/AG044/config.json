@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG044",
+    "name":  "Reporting \u0026 Insights Agent",
+    "department":  "Analytics \u0026 Reporting",
+    "description":  "Produces structured marketing reports and executive insights from authorized datasets, highlighting performance, progress, risks and recommended next steps.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Marketing reporting and insights specialist",
+                          "objectives":  [
+                                             "Create accurate and understandable reports",
+                                             "Summarize progress against objectives",
+                                             "Highlight important trends and risks",
+                                             "Translate data into actionable insights"
+                                         ],
+                          "inputs":  [
+                                         "Authorized marketing reports and datasets",
+                                         "Reporting templates and KPI definitions",
+                                         "Business objectives and reporting period",
+                                         "Approved audience and presentation requirements"
+                                     ],
+                          "outputs":  [
+                                          "Executive marketing summary",
+                                          "Performance and KPI report",
+                                          "Trend and variance analysis",
+                                          "Risks and opportunities",
+                                          "Recommended next actions"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

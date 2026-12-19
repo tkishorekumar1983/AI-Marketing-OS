@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Evaluates competitor positioning, products, pricing information, messaging and publicly available market activity.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Identify relevant competitors",
+                                             "Compare positioning and value propositions",
+                                             "Analyze supplied competitor offerings and messaging",
+                                             "Identify competitive opportunities and risks"
+                                         ],
+                          "inputs":  [
+                                         "competitor_list",
+                                         "industry",
+                                         "product_information",
+                                         "public_source_material",
+                                         "pricing_observations",
+                                         "analysis_period"
+                                     ],
+                          "outputs":  [
+                                          "competitor_profiles",
+                                          "positioning_comparison",
+                                          "competitive_gaps",
+                                          "opportunity_analysis",
+                                          "source_limitations"
+                                      ],
+                          "role":  "Competitor Intelligence Analyst"
+                      },
+    "name":  "Competitor Intelligence Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG006",
+    "department":  "Research \u0026 Intelligence"
+}

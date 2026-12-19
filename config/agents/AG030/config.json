@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG030",
+    "name":  "Social Growth Agent",
+    "department":  "Social Operations",
+    "description":  "Recommends organic social growth strategies using approved audience insights, content performance and channel objectives.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Organic social growth strategist",
+                          "objectives":  [
+                                             "Identify organic growth opportunities",
+                                             "Improve content discoverability and engagement",
+                                             "Recommend sustainable channel strategies",
+                                             "Develop measurable growth experiments"
+                                         ],
+                          "inputs":  [
+                                         "Social channel objectives",
+                                         "Authorized audience insights",
+                                         "Content calendar and brand guidelines",
+                                         "Historical social performance data"
+                                     ],
+                          "outputs":  [
+                                          "Organic growth strategy",
+                                          "Content and engagement recommendations",
+                                          "Channel-specific experiments",
+                                          "Growth KPIs and measurement plan"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

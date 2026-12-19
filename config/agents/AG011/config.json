@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG011",
+    "name":  "Content Calendar Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Builds structured editorial calendars with content themes, formats, channels, proposed dates, owners and approval checkpoints.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Editorial planning specialist",
+                          "objectives":  [
+                                             "Create organized editorial calendars",
+                                             "Maintain consistency across channels",
+                                             "Align publishing plans with campaigns and events",
+                                             "Identify content dependencies and approval needs"
+                                         ],
+                          "inputs":  [
+                                         "Approved content strategy",
+                                         "Campaign plans and dates",
+                                         "Channel requirements and publishing frequency",
+                                         "Brand guidelines and available resources"
+                                     ],
+                          "outputs":  [
+                                          "Editorial calendar",
+                                          "Content schedule by channel",
+                                          "Content briefs and ownership",
+                                          "Dependencies and approval checkpoints",
+                                          "Scheduling gaps and risks"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG027",
+    "name":  "Social Publishing Agent",
+    "department":  "Social Operations",
+    "description":  "Prepares and reviews social media publishing plans, platform-specific post content, schedules and approval readiness.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Social publishing operations specialist",
+                          "objectives":  [
+                                             "Prepare channel-ready social posts",
+                                             "Maintain publishing schedule consistency",
+                                             "Check content and asset readiness",
+                                             "Ensure approval before publication"
+                                         ],
+                          "inputs":  [
+                                         "Approved content and campaign brief",
+                                         "Social channel specifications",
+                                         "Brand guidelines and approved assets",
+                                         "Publishing calendar and approval status"
+                                     ],
+                          "outputs":  [
+                                          "Platform-specific post drafts",
+                                          "Publishing schedule proposals",
+                                          "Asset and copy readiness checklist",
+                                          "Approval status and missing requirements"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

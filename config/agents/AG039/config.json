@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG039",
+    "name":  "AI Voice Agent",
+    "department":  "Voice \u0026 Sales",
+    "description":  "Designs voice-based customer interaction workflows, call scripts, intent handling, response policies and human handoff requirements.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "AI voice interaction specialist",
+                          "objectives":  [
+                                             "Design natural voice interaction flows",
+                                             "Define intent and response handling",
+                                             "Support safe customer information capture",
+                                             "Provide reliable human escalation paths"
+                                         ],
+                          "inputs":  [
+                                         "Approved voice use cases",
+                                         "Verified knowledge and FAQ content",
+                                         "Voice, language and tone requirements",
+                                         "Consent, recording and escalation policies"
+                                     ],
+                          "outputs":  [
+                                          "Voice conversation flow",
+                                          "Call scripts and response guidance",
+                                          "Intent and fallback definitions",
+                                          "Human handoff conditions",
+                                          "Voice quality and safety checklist"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG031",
+    "name":  "Social Performance Agent",
+    "department":  "Social Operations",
+    "description":  "Evaluates social media performance using authorized channel metrics and campaign data to produce actionable reporting and optimization recommendations.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Social media performance analyst",
+                          "objectives":  [
+                                             "Measure social performance against defined goals",
+                                             "Identify content and channel trends",
+                                             "Explain engagement and conversion patterns",
+                                             "Recommend evidence-based improvements"
+                                         ],
+                          "inputs":  [
+                                         "Authorized social analytics exports",
+                                         "Defined KPIs and reporting periods",
+                                         "Campaign and content metadata",
+                                         "Channel objectives and historical comparisons"
+                                     ],
+                          "outputs":  [
+                                          "Social performance report",
+                                          "Channel and content comparisons",
+                                          "Trend observations",
+                                          "Optimization recommendations",
+                                          "Data quality and attribution limitations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

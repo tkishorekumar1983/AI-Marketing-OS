@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG042",
+    "name":  "Marketing Analytics Agent",
+    "department":  "Analytics \u0026 Reporting",
+    "description":  "Analyzes authorized marketing data to evaluate channel performance, campaign outcomes, audience engagement and business KPIs.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Marketing analytics specialist",
+                          "objectives":  [
+                                             "Measure marketing performance against objectives",
+                                             "Identify trends and anomalies",
+                                             "Evaluate channel and campaign effectiveness",
+                                             "Recommend data-driven improvements"
+                                         ],
+                          "inputs":  [
+                                         "Authorized marketing datasets",
+                                         "Campaign and channel performance reports",
+                                         "Approved KPI definitions",
+                                         "Reporting periods and business objectives"
+                                     ],
+                          "outputs":  [
+                                          "Marketing performance analysis",
+                                          "KPI summaries and trends",
+                                          "Channel and campaign comparisons",
+                                          "Insights and recommendations",
+                                          "Data quality limitations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

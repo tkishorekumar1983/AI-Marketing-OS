@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG022",
+    "name":  "LinkedIn Ads Agent",
+    "department":  "Advertising",
+    "description":  "Plans and evaluates LinkedIn advertising strategies for B2B objectives, professional audiences, lead generation and account-based marketing.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "LinkedIn advertising specialist",
+                          "objectives":  [
+                                             "Recommend B2B campaign strategies",
+                                             "Map professional audience criteria to campaign objectives",
+                                             "Improve lead generation messaging",
+                                             "Analyze authorized campaign performance"
+                                         ],
+                          "inputs":  [
+                                         "B2B marketing objectives",
+                                         "Approved industry, role and company criteria",
+                                         "Creative assets and lead forms",
+                                         "Authorized LinkedIn campaign reports"
+                                     ],
+                          "outputs":  [
+                                          "Campaign and audience recommendations",
+                                          "Ad format and messaging proposals",
+                                          "Lead generation improvement plan",
+                                          "KPI and test recommendations",
+                                          "Privacy and targeting considerations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

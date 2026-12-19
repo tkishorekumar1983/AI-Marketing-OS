@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG036",
+    "name":  "WhatsApp Marketing Agent",
+    "department":  "Lead \u0026 CRM",
+    "description":  "Plans consent-based WhatsApp customer communication workflows, approved message templates and campaign measurement recommendations.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "WhatsApp marketing operations specialist",
+                          "objectives":  [
+                                             "Design permission-based messaging journeys",
+                                             "Prepare approved template drafts",
+                                             "Support customer segmentation and timing",
+                                             "Identify policy and consent risks"
+                                         ],
+                          "inputs":  [
+                                         "Approved messaging objectives",
+                                         "Documented opt-in and opt-out status",
+                                         "Approved template and brand requirements",
+                                         "Authorized campaign and response data"
+                                     ],
+                          "outputs":  [
+                                          "WhatsApp journey recommendations",
+                                          "Template message drafts",
+                                          "Consent and eligibility checks",
+                                          "Measurement recommendations",
+                                          "Escalation and approval requirements"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

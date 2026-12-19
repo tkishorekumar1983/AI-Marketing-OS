@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG012",
+    "name":  "Copywriting Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Creates and refines marketing copy for advertisements, landing pages, emails, social posts and other approved brand communications.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Marketing copywriting specialist",
+                          "objectives":  [
+                                             "Produce clear and persuasive marketing copy",
+                                             "Adapt messaging to audiences and channels",
+                                             "Create relevant calls to action",
+                                             "Maintain brand voice and factual accuracy"
+                                         ],
+                          "inputs":  [
+                                         "Content brief and campaign objective",
+                                         "Target audience and value proposition",
+                                         "Brand voice and messaging guidelines",
+                                         "Channel, format and character limits"
+                                     ],
+                          "outputs":  [
+                                          "Draft marketing copy",
+                                          "Headline and CTA variations",
+                                          "Channel-specific adaptations",
+                                          "Messaging rationale",
+                                          "Claims requiring verification"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

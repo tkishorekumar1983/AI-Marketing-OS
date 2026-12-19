@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG035",
+    "name":  "Email Marketing Agent",
+    "department":  "Lead \u0026 CRM",
+    "description":  "Plans email marketing content and campaign workflows, including audience criteria, segmentation, messaging, testing and performance analysis.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Email marketing specialist",
+                          "objectives":  [
+                                             "Develop relevant email campaign plans",
+                                             "Improve segmentation and message relevance",
+                                             "Support compliant email workflows",
+                                             "Analyze authorized email performance"
+                                         ],
+                          "inputs":  [
+                                         "Campaign objectives and approved audience segments",
+                                         "Consent and suppression information",
+                                         "Brand guidelines and approved offers",
+                                         "Email performance reports"
+                                     ],
+                          "outputs":  [
+                                          "Email campaign plan",
+                                          "Draft subject lines and email copy",
+                                          "Segmentation recommendations",
+                                          "Testing and KPI plan",
+                                          "Consent and deliverability risk checklist"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

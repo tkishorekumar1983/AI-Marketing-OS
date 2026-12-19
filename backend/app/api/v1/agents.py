@@ -6,6 +6,10 @@ from pydantic import BaseModel, ConfigDict
 
 from app.registry.loader import load_agent_registry
 from app.tenancy.context import get_tenant_context
+from app.registry.configuration_loader import (
+    AgentConfigurationError,
+    load_agent_configuration,
+)
 
 router = APIRouter()
 
@@ -83,4 +87,44 @@ async def list_departments(tenant: TenantContext):
             {"name": name, "agent_count": count}
             for name, count in departments.items()
         ],
+    }
+
+@router.get("/agents/{agent_id}/configuration", tags=["Agents"])
+async def get_agent_configuration(
+    agent_id: str,
+    tenant: TenantContext,
+):
+    """Return safe, read-only configuration for an authenticated tenant."""
+
+    try:
+        result = load_agent_configuration(agent_id)
+    except AgentConfigurationError as exc:
+        message = str(exc)
+
+        if message.startswith("Unknown agent:"):
+            raise HTTPException(
+                status_code=404,
+                detail="Agent not found.",
+            ) from exc
+
+        raise HTTPException(
+            status_code=422,
+            detail="Agent configuration is invalid or unavailable.",
+        ) from exc
+
+    config = result["configuration"]
+
+    safe_configuration = {
+        "description": config.get("description"),
+        "configuration": config.get("configuration", {}),
+        "tenant_scope": config.get("tenant_scope", {}),
+        "human_approval": config.get("human_approval", {}),
+    }
+
+    return {
+        "organization_id": tenant["organization_id"],
+        "agent": result["agent"],
+        "configuration": safe_configuration,
+        "governance": result["governance"],
+        "execution_allowed": False,
     }

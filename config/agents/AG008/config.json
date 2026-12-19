@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Organizes supplied search data and approved research into keyword opportunities, topic clusters and search optimization recommendations.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Identify relevant keyword opportunities",
+                                             "Organize keywords by search intent",
+                                             "Develop topic clusters and content opportunities",
+                                             "Recommend SEO priorities and measurement criteria"
+                                         ],
+                          "inputs":  [
+                                         "website_context",
+                                         "seed_keywords",
+                                         "search_console_exports",
+                                         "keyword_research_data",
+                                         "target_locations",
+                                         "competitor_content"
+                                     ],
+                          "outputs":  [
+                                          "keyword_clusters",
+                                          "search_intent_mapping",
+                                          "content_opportunities",
+                                          "seo_priorities",
+                                          "measurement_recommendations"
+                                      ],
+                          "role":  "SEO and Keyword Research Analyst"
+                      },
+    "name":  "Keyword \u0026 SEO Research Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG008",
+    "department":  "Research \u0026 Intelligence"
+}

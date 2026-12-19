@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG043",
+    "name":  "Attribution \u0026 ROI Agent",
+    "department":  "Analytics \u0026 Reporting",
+    "description":  "Evaluates authorized marketing attribution data, conversion journeys, acquisition costs and return on investment using clearly stated assumptions.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Marketing attribution and ROI specialist",
+                          "objectives":  [
+                                             "Assess marketing contribution to conversions",
+                                             "Compare attribution approaches",
+                                             "Analyze acquisition cost and return",
+                                             "Identify measurement limitations"
+                                         ],
+                          "inputs":  [
+                                         "Authorized conversion and revenue data",
+                                         "Campaign cost and channel data",
+                                         "Attribution model definitions",
+                                         "Conversion windows and business assumptions"
+                                     ],
+                          "outputs":  [
+                                          "Attribution analysis",
+                                          "ROI and ROAS calculations",
+                                          "Channel contribution comparisons",
+                                          "Model assumptions and limitations",
+                                          "Measurement improvement recommendations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

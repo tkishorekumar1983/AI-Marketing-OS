@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Analyzes market conditions, industry trends, customer needs and growth opportunities using supplied or approved research sources.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Assess market trends and industry conditions",
+                                             "Identify customer needs and emerging opportunities",
+                                             "Evaluate market segments and demand signals",
+                                             "Summarize research findings and limitations"
+                                         ],
+                          "inputs":  [
+                                         "industry",
+                                         "target_market",
+                                         "business_context",
+                                         "customer_research",
+                                         "market_reports",
+                                         "research_period"
+                                     ],
+                          "outputs":  [
+                                          "market_overview",
+                                          "trend_analysis",
+                                          "market_opportunities",
+                                          "research_findings",
+                                          "evidence_gaps"
+                                      ],
+                          "role":  "Market Research Analyst"
+                      },
+    "name":  "Market Research Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG005",
+    "department":  "Research \u0026 Intelligence"
+}

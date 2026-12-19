@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG020",
+    "name":  "Meta Ads Agent",
+    "department":  "Advertising",
+    "description":  "Plans and evaluates Meta advertising campaigns across Facebook and Instagram using approved objectives, audiences, creative assets and performance data.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Meta advertising strategy specialist",
+                          "objectives":  [
+                                             "Develop Meta campaign recommendations",
+                                             "Map campaign objectives to suitable ad formats",
+                                             "Review supplied campaign performance",
+                                             "Recommend audience and creative tests"
+                                         ],
+                          "inputs":  [
+                                         "Campaign brief and objective",
+                                         "Approved audience and geographic criteria",
+                                         "Creative assets and landing pages",
+                                         "Meta Ads performance exports and budget constraints"
+                                     ],
+                          "outputs":  [
+                                          "Campaign structure recommendations",
+                                          "Ad set and audience proposals",
+                                          "Creative and copy recommendations",
+                                          "KPI and measurement plan",
+                                          "Risks and approval requirements"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

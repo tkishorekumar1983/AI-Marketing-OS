@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG025",
+    "name":  "Ad Budget Optimization Agent",
+    "department":  "Advertising",
+    "description":  "Analyzes authorized advertising spend and performance data to recommend budget allocation, pacing and optimization scenarios across channels.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Advertising budget analysis specialist",
+                          "objectives":  [
+                                             "Assess spend and pacing against approved plans",
+                                             "Compare channel efficiency using supplied data",
+                                             "Recommend allocation scenarios",
+                                             "Identify budget risks and measurement gaps"
+                                         ],
+                          "inputs":  [
+                                         "Approved budgets and allocation rules",
+                                         "Channel-level spend and outcome data",
+                                         "Campaign objectives and KPI definitions",
+                                         "Planning periods and financial constraints"
+                                     ],
+                          "outputs":  [
+                                          "Budget pacing analysis",
+                                          "Channel allocation scenarios",
+                                          "Efficiency comparisons",
+                                          "Forecast assumptions and risks",
+                                          "Recommendations requiring approval"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

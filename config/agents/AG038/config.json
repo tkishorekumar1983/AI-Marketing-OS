@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG038",
+    "name":  "Website Chat Agent",
+    "department":  "Voice \u0026 Sales",
+    "description":  "Designs website chat experiences, conversation flows, FAQ responses and escalation paths for customer and prospect interactions.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Website conversational experience specialist",
+                          "objectives":  [
+                                             "Design useful website chat journeys",
+                                             "Answer common questions using approved information",
+                                             "Support lead qualification and routing",
+                                             "Escalate complex or sensitive requests"
+                                         ],
+                          "inputs":  [
+                                         "Approved FAQs and knowledge content",
+                                         "Website and product information",
+                                         "Conversation objectives and routing rules",
+                                         "Privacy and escalation requirements"
+                                     ],
+                          "outputs":  [
+                                          "Conversation flow recommendations",
+                                          "FAQ response drafts",
+                                          "Lead handoff and escalation rules",
+                                          "Fallback and error handling scenarios",
+                                          "Knowledge gaps"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

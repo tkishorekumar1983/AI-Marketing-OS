@@ -7,11 +7,6 @@ from app.approvals.repository import (
     ApprovalRepository,
     InMemoryApprovalRepository,
 )
-from app.approvals.repository import (
-    ApprovalRecord,
-    ApprovalRepository,
-    InMemoryApprovalRepository,
-)
 from app.approvals.service import (
     ApprovalError,
     calculate_payload_hash,
@@ -21,7 +16,6 @@ from app.approvals.service import (
     validate_approval_decision,
 )
 from app.registry.loader import load_agent_registry
-
 
 # Temporary process-local repository.
 # Replace with a transactional database implementation only

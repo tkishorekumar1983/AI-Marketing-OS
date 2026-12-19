@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import ProfileMenu from "../../components/profile-menu";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -25,6 +24,46 @@ type Agent = {
   activation_allowed: boolean;
 };
 
+type AgentConfiguration = {
+  description?: string;
+  configuration?: {
+    objectives?: string[];
+    inputs?: string[];
+    outputs?: string[];
+    role?: string;
+  };
+  tenant_scope?: {
+    required?: boolean;
+    organization_isolation?: boolean;
+  };
+  human_approval?: {
+    required_for?: string[];
+  };
+};
+
+type AgentConfigurationResponse = {
+  organization_id: string;
+  agent: {
+    id: string;
+    name: string;
+    department: string;
+    version: string;
+  };
+  configuration: AgentConfiguration;
+  governance: {
+    status: string;
+    implementation_status: string;
+    autonomy: string;
+    execution_enabled: boolean;
+    activation_allowed: boolean;
+    approval_required: boolean;
+    external_publishing: boolean;
+    tools_enabled: string[];
+  };
+  execution_allowed: boolean;
+};
+
+
 function displayValue(value?: string) {
   if (!value) return "Not specified";
   return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -43,6 +82,11 @@ const [search, setSearch] = useState("");
 const [department, setDepartment] = useState("All departments");
 const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
 const detailsRef = useRef<HTMLElement | null>(null);
+const [agentConfiguration, setAgentConfiguration] =
+  useState<AgentConfigurationResponse | null>(null);
+const [loadingConfiguration, setLoadingConfiguration] = useState(false);
+const [configurationError, setConfigurationError] = useState("");
+
 
 
 useEffect(() => {
@@ -166,6 +210,65 @@ const filteredAgents = useMemo(() => {
   });
 }, [agents, search, department]);
 
+
+useEffect(() => {
+  if (!selectedAgent || !selectedOrganization) {
+      return;
+  }
+
+  const controller = new AbortController();
+  const agentId = selectedAgent.id;
+  const organizationId = selectedOrganization;
+
+  async function loadConfiguration() {
+    setLoadingConfiguration(true);
+    setAgentConfiguration(null);
+    setConfigurationError("");
+
+    try {
+      const response = await fetch(
+        `/api/agents/${encodeURIComponent(agentId)}/configuration?organization_id=${encodeURIComponent(organizationId)}`,
+        {
+          cache: "no-store",
+          signal: controller.signal,
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to load agent configuration.",
+        );
+      }
+
+      if (result.organization_id !== organizationId) {
+        throw new Error("Organization context mismatch.");
+      }
+
+      if (!controller.signal.aborted) {
+        setAgentConfiguration(result);
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        setConfigurationError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load agent configuration.",
+        );
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoadingConfiguration(false);
+      }
+    }
+  }
+
+  void loadConfiguration();
+
+  return () => controller.abort();
+}, [selectedAgent, selectedOrganization]);
+
 const activeCount = agents.filter((agent) => agent.execution_enabled).length;
 const disabledCount = agents.length - activeCount;
 const approvalCount = agents.filter((agent) => agent.approval_required).length;
@@ -185,15 +288,15 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
           <div className="nav-label">WORKSPACE</div>
           <nav className="nav-list">
             <Link className="nav-item" href="/">
-              <span className="nav-icon">▦</span>
+              <span className="nav-icon">â–¦</span>
               <span className="nav-text">Overview</span>
             </Link>
             <Link className="nav-item active" href="/agents">
-              <span className="nav-icon">✳</span>
+              <span className="nav-icon">âœ³</span>
               <span className="nav-text">AI Agent Hub</span>
             </Link>
             <Link className="nav-item" href="/admin/organizations">
-              <span className="nav-icon">▦</span>
+              <span className="nav-icon">â–¦</span>
               <span className="nav-text">Organizations & Users</span>
             </Link>
           </nav>
@@ -232,7 +335,7 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
 
   <div className="status-pill">
     <span className="dot" />
-    Safe mode · Execution disabled
+    Safe mode Â· Execution disabled
   </div>
 </div>
 
@@ -363,13 +466,13 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
                           }}
                         >
                           <div className="agent-left">
-                            <div className="agent-symbol">✳</div>
+                            <div className="agent-symbol">âœ³</div>
                             <div style={{ textAlign: "left" }}>
                               <div className="agent-name">{agent.name}</div>
-                              <div className="agent-dept">{agent.id} · Version {agent.version}</div>
+                              <div className="agent-dept">{agent.id} Â· Version {agent.version}</div>
                             </div>
                           </div>
-                          <span className="agent-state">Registered · Disabled</span>
+                          <span className="agent-state">Registered Â· Disabled</span>
                         </button>
                       ))}
                     </div>
@@ -403,7 +506,7 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
 
               <h3 style={{ marginTop: 20 }}>{selectedAgent.name}</h3>
               <p style={{ color: "#8994a8", fontSize: 12 }}>
-                {selectedAgent.id} · {selectedAgent.department}
+                {selectedAgent.id} Â· {selectedAgent.department}
               </p>
 
               <div className="agent-row">
@@ -437,13 +540,88 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
                 <span>{selectedAgent.version}</span>
               </div>
 
+<div style={{ marginTop: 24, borderTop: "1px solid rgba(148,163,184,.15)", paddingTop: 20 }}>
+  <h3>Agent Configuration</h3>
+
+  {loadingConfiguration && (
+    <p style={{ color: "#aab6c8", padding: "14px 0" }}>
+      Loading agent configuration...
+    </p>
+  )}
+
+  {configurationError && (
+    <p role="alert" style={{ color: "#fda4af", padding: "14px 0" }}>
+      {configurationError}
+    </p>
+  )}
+
+  {agentConfiguration && (
+    <>
+      <p style={{ color: "#aab6c8", margin: "12px 0 20px" }}>
+        {agentConfiguration.configuration.description || "No description available."}
+      </p>
+
+      <div className="agent-row">
+        <span>Execution permission</span>
+        <strong style={{ color: "#e5b978" }}>
+          {agentConfiguration.execution_allowed ? "Allowed" : "Disabled"}
+        </strong>
+      </div>
+
+      <div className="agent-row">
+        <span>Organization isolation</span>
+        <strong>
+          {agentConfiguration.configuration.tenant_scope?.organization_isolation
+            ? "Enabled"
+            : "Not specified"}
+        </strong>
+      </div>
+
+      {[
+        {
+          title: "Objectives",
+          items: agentConfiguration.configuration.configuration?.objectives,
+        },
+        {
+          title: "Required Inputs",
+          items: agentConfiguration.configuration.configuration?.inputs,
+        },
+        {
+          title: "Expected Outputs",
+          items: agentConfiguration.configuration.configuration?.outputs,
+        },
+        {
+          title: "Human Approval Required For",
+          items: agentConfiguration.configuration.human_approval?.required_for,
+        },
+      ].map((group) => (
+        <div key={group.title} style={{ marginTop: 20 }}>
+          <h4 style={{ color: "#aab6ff", marginBottom: 10 }}>
+            {group.title}
+          </h4>
+
+          {group.items?.length ? (
+            <ul style={{ paddingLeft: 22, color: "#cbd5e1", lineHeight: 1.9 }}>
+              {group.items.map((item) => (
+                <li key={item}>{displayValue(item)}</li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ color: "#8994a8" }}>Not configured</p>
+          )}
+        </div>
+      ))}
+    </>
+  )}
+</div>
+
             </section>
           )}
 
           <div className="panel notice">
-            <div className="notice-icon">⚑</div>
+            <div className="notice-icon">âš‘</div>
             <div>
-              <strong>Safe mode — agent execution is not available</strong>
+              <strong>Safe mode â€” agent execution is not available</strong>
               <p>
                 This page is a registry and review interface only. It does not activate agents, run workflows,
                 publish campaigns, change advertising budgets or contact customers. Sensitive actions will require
@@ -452,7 +630,7 @@ const approvalCount = agents.filter((agent) => agent.approval_required).length;
             </div>
           </div>
 
-          <div className="footer-note">AI MARKETING OS · AGENT REGISTRY · DEVELOPMENT ONLY</div>
+          <div className="footer-note">AI MARKETING OS Â· AGENT REGISTRY Â· DEVELOPMENT ONLY</div>
           </div>
       </main>
     </div>

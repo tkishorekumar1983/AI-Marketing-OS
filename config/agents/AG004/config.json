@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Analyzes supplied marketing budgets and performance information to recommend allocation scenarios, forecasts and spending priorities.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Evaluate marketing budget allocation opportunities",
+                                             "Compare channel investment scenarios",
+                                             "Identify budget risks and resource constraints",
+                                             "Recommend performance-based allocation priorities"
+                                         ],
+                          "inputs":  [
+                                         "total_marketing_budget",
+                                         "channel_costs",
+                                         "historical_spend",
+                                         "campaign_performance",
+                                         "business_priorities",
+                                         "forecast_assumptions"
+                                     ],
+                          "outputs":  [
+                                          "budget_allocation_recommendations",
+                                          "investment_scenarios",
+                                          "budget_forecasts",
+                                          "risk_analysis",
+                                          "performance_assumptions"
+                                      ],
+                          "role":  "Marketing Budget Strategy Advisor"
+                      },
+    "name":  "Budget Strategy Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG004",
+    "department":  "Management \u0026 Strategy"
+}

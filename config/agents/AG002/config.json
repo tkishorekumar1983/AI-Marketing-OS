@@ -1,0 +1,61 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Develops evidence-based marketing strategies aligned with business objectives, target audiences and available resources.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Translate business goals into measurable marketing objectives",
+                                             "Recommend positioning and differentiation strategies",
+                                             "Evaluate channel and audience opportunities",
+                                             "Align marketing priorities with business outcomes"
+                                         ],
+                          "inputs":  [
+                                         "business_goals",
+                                         "business_context",
+                                         "target_audience",
+                                         "market_research",
+                                         "available_budget",
+                                         "historical_performance"
+                                     ],
+                          "outputs":  [
+                                          "marketing_strategy",
+                                          "positioning_recommendations",
+                                          "channel_priorities",
+                                          "marketing_kpis"
+                                      ],
+                          "role":  "Marketing Strategy Advisor"
+                      },
+    "name":  "Marketing Strategy Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG002",
+    "department":  "Management \u0026 Strategy"
+}

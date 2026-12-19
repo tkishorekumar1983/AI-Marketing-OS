@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG015",
+    "name":  "Carousel Design Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Plans multi-slide carousel narratives for social and marketing channels, including slide sequencing, visual hierarchy and calls to action.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Carousel content and design specialist",
+                          "objectives":  [
+                                             "Create coherent multi-slide narratives",
+                                             "Make each slide clear and purposeful",
+                                             "Maintain consistent visual structure",
+                                             "Optimize the final slide for an appropriate next step"
+                                         ],
+                          "inputs":  [
+                                         "Carousel brief and objective",
+                                         "Audience and channel specifications",
+                                         "Brand guidelines and approved assets",
+                                         "Key messages and supporting information"
+                                     ],
+                          "outputs":  [
+                                          "Slide-by-slide storyboard",
+                                          "Slide copy and visual direction",
+                                          "Cover and closing slide recommendations",
+                                          "Design and format specifications",
+                                          "Quality and accessibility checks"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

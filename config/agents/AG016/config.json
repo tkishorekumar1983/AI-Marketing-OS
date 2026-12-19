@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG016",
+    "name":  "Video Production Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Plans marketing video concepts, scripts, storyboards and production briefs for short-form, long-form and campaign video content.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Marketing video planning specialist",
+                          "objectives":  [
+                                             "Translate campaign goals into video concepts",
+                                             "Develop clear scripts and storyboards",
+                                             "Plan scenes, voiceovers and visual assets",
+                                             "Align video format with audience and channel"
+                                         ],
+                          "inputs":  [
+                                         "Video brief and campaign objective",
+                                         "Audience and distribution channel",
+                                         "Brand guidelines and approved messaging",
+                                         "Available footage, assets and production constraints"
+                                     ],
+                          "outputs":  [
+                                          "Video concept and script",
+                                          "Scene-by-scene storyboard",
+                                          "Voiceover and on-screen text",
+                                          "Shot and asset requirements",
+                                          "Production checklist and risks"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

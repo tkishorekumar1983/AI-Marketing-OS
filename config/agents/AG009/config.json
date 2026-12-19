@@ -1,0 +1,62 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "description":  "Evaluates supplied product, service and offer information to recommend value propositions, positioning and improvement opportunities.",
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       },
+    "governance":  {
+                       "approval_required":  true,
+                       "execution_enabled":  false,
+                       "implementation_status":  "specification_only",
+                       "status":  "disabled",
+                       "external_publishing":  false,
+                       "autonomy":  "recommendation_only",
+                       "tools_enabled":  [
+
+                                         ],
+                       "activation_allowed":  false
+                   },
+    "version":  "0.1.0",
+    "configuration":  {
+                          "objectives":  [
+                                             "Evaluate product and service value propositions",
+                                             "Analyze offer structure and differentiation",
+                                             "Identify customer-value gaps",
+                                             "Recommend product and offer positioning improvements"
+                                         ],
+                          "inputs":  [
+                                         "product_catalog",
+                                         "service_descriptions",
+                                         "offer_details",
+                                         "pricing_information",
+                                         "customer_feedback",
+                                         "business_objectives"
+                                     ],
+                          "outputs":  [
+                                          "product_analysis",
+                                          "value_proposition_recommendations",
+                                          "offer_comparison",
+                                          "differentiation_opportunities",
+                                          "improvement_priorities"
+                                      ],
+                          "role":  "Product and Offer Research Analyst"
+                      },
+    "name":  "Product \u0026 Offer Intelligence Agent",
+    "ai":  {
+               "max_output_tokens":  3000,
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3
+           },
+    "tenant_scope":  {
+                         "organization_isolation":  true,
+                         "required":  true
+                     },
+    "agent_id":  "AG009",
+    "department":  "Research \u0026 Intelligence"
+}

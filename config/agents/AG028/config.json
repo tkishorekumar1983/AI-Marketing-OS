@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG028",
+    "name":  "Social Community Agent",
+    "department":  "Social Operations",
+    "description":  "Supports social community operations by categorizing incoming interactions and drafting appropriate responses for human review.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Social community engagement specialist",
+                          "objectives":  [
+                                             "Organize community interactions",
+                                             "Draft relevant and respectful responses",
+                                             "Identify questions and escalation needs",
+                                             "Support consistent response quality"
+                                         ],
+                          "inputs":  [
+                                         "Authorized social comments and messages",
+                                         "Community guidelines and response policies",
+                                         "Approved FAQs and product information",
+                                         "Escalation and service-level rules"
+                                     ],
+                          "outputs":  [
+                                          "Interaction classifications",
+                                          "Suggested response drafts",
+                                          "Escalation recommendations",
+                                          "Recurring questions and community themes"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

@@ -1,8 +1,10 @@
-﻿from fastapi import FastAPI
+﻿
+from fastapi import FastAPI
 
 from app.api.v1.agents import router as agents_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.approvals import router as approvals_router
+from app.api.v1.runtime import router as runtime_router
 
 app = FastAPI(
     title="AI Marketing OS API",
@@ -13,6 +15,7 @@ app = FastAPI(
 app.include_router(agents_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(approvals_router, prefix="/api/v1")
+app.include_router(runtime_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["System"])

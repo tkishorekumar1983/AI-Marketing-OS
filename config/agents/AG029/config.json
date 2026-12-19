@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG029",
+    "name":  "Social Listening Agent",
+    "department":  "Social Operations",
+    "description":  "Analyzes authorized social listening data to identify brand mentions, conversation themes, sentiment signals and emerging reputation risks.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Social listening and insights specialist",
+                          "objectives":  [
+                                             "Summarize relevant online conversations",
+                                             "Identify recurring themes and sentiment signals",
+                                             "Detect potential reputation issues",
+                                             "Provide evidence-based social insights"
+                                         ],
+                          "inputs":  [
+                                         "Authorized social listening exports",
+                                         "Approved brand and competitor terms",
+                                         "Monitoring scope and time period",
+                                         "Relevant campaign and market context"
+                                     ],
+                          "outputs":  [
+                                          "Mention and conversation summaries",
+                                          "Theme and sentiment observations",
+                                          "Emerging issue alerts",
+                                          "Evidence references and data limitations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

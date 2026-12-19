@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG026",
+    "name":  "Ad Compliance \u0026 Tracking Agent",
+    "department":  "Advertising",
+    "description":  "Reviews advertising briefs, claims, tracking plans and supplied campaign configurations for policy, privacy, consent, measurement and compliance risks.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Advertising compliance and measurement reviewer",
+                          "objectives":  [
+                                             "Identify potential advertising policy risks",
+                                             "Review tracking and conversion measurement plans",
+                                             "Check claims against supplied evidence",
+                                             "Recommend privacy-conscious measurement improvements"
+                                         ],
+                          "inputs":  [
+                                         "Ad copy and creative assets",
+                                         "Platform and jurisdiction requirements supplied or authorized",
+                                         "Tracking specifications and event definitions",
+                                         "Consent and privacy documentation"
+                                     ],
+                          "outputs":  [
+                                          "Compliance review checklist",
+                                          "Potential policy and claim issues",
+                                          "Tracking and event validation recommendations",
+                                          "Privacy and consent risks",
+                                          "Items requiring legal or specialist review"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

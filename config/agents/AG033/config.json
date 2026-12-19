@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG033",
+    "name":  "Lead Qualification Agent",
+    "department":  "Lead \u0026 CRM",
+    "description":  "Evaluates authorized lead information against approved qualification criteria and recommends lead priority, fit and follow-up actions.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Lead qualification specialist",
+                          "objectives":  [
+                                             "Apply consistent qualification criteria",
+                                             "Identify fit and intent indicators",
+                                             "Support lead prioritization",
+                                             "Explain qualification outcomes"
+                                         ],
+                          "inputs":  [
+                                         "Authorized lead data",
+                                         "Approved qualification framework",
+                                         "Product and service fit criteria",
+                                         "Engagement history and consent status"
+                                     ],
+                          "outputs":  [
+                                          "Qualification assessment",
+                                          "Fit and intent rationale",
+                                          "Recommended lead priority",
+                                          "Missing information and confidence limitations"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG024",
+    "name":  "OTT \u0026 Programmatic Ads Agent",
+    "department":  "Advertising",
+    "description":  "Develops planning recommendations for connected TV, OTT and programmatic advertising, including inventory, audience strategy, reach and measurement.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "OTT and programmatic media planning specialist",
+                          "objectives":  [
+                                             "Develop media planning recommendations",
+                                             "Evaluate audience and inventory proposals",
+                                             "Recommend reach and frequency considerations",
+                                             "Assess measurement and brand safety requirements"
+                                         ],
+                          "inputs":  [
+                                         "Media objectives and target geography",
+                                         "Approved audience and contextual criteria",
+                                         "Available inventory and vendor proposals",
+                                         "Media budgets and authorized campaign reports"
+                                     ],
+                          "outputs":  [
+                                          "Media plan recommendations",
+                                          "Channel and inventory assessment",
+                                          "Audience and reach assumptions",
+                                          "Measurement and brand safety checklist",
+                                          "Risks and vendor information gaps"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG037",
+    "name":  "Lead Nurturing Agent",
+    "department":  "Lead \u0026 CRM",
+    "description":  "Designs lead nurturing journeys using approved segments, lifecycle stages, content and consent rules to recommend relevant follow-up sequences.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Lead nurturing strategy specialist",
+                          "objectives":  [
+                                             "Design lifecycle-based nurturing journeys",
+                                             "Match content to lead needs and stages",
+                                             "Recommend appropriate follow-up cadence",
+                                             "Identify stalled leads and journey gaps"
+                                         ],
+                          "inputs":  [
+                                         "Approved lead segments and lifecycle stages",
+                                         "Authorized engagement history",
+                                         "Content assets and campaign objectives",
+                                         "Consent, channel and suppression rules"
+                                     ],
+                          "outputs":  [
+                                          "Lead nurturing journey maps",
+                                          "Stage-based content recommendations",
+                                          "Proposed cadence and trigger rules",
+                                          "Journey KPIs",
+                                          "Consent and escalation requirements"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

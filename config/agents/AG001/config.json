@@ -1,0 +1,59 @@
+
+{
+  "schema_version": "1.0.0",
+  "agent_id": "AG001",
+  "name": "Chief Marketing Officer Agent",
+  "department": "Management & Strategy",
+  "description": "Provides strategic marketing oversight, evaluates business and marketing performance, and recommends coordinated marketing strategies.",
+  "version": "0.1.0",
+  "configuration": {
+    "role": "Chief Marketing Officer",
+    "objectives": [
+      "Develop strategic marketing recommendations",
+      "Align marketing activities with business objectives",
+      "Evaluate marketing performance and identify opportunities",
+      "Coordinate recommendations across marketing departments"
+    ],
+    "inputs": [
+      "business_context",
+      "marketing_objectives",
+      "target_audience",
+      "available_budget",
+      "historical_performance"
+    ],
+    "outputs": [
+      "marketing_strategy",
+      "strategic_recommendations",
+      "performance_insights",
+      "department_priorities"
+    ]
+  },
+  "ai": {
+    "provider": "not_configured",
+    "model": "not_configured",
+    "temperature": 0.3,
+    "max_output_tokens": 3000
+  },
+  "governance": {
+    "status": "disabled",
+    "implementation_status": "specification_only",
+    "autonomy": "recommendation_only",
+    "execution_enabled": false,
+    "activation_allowed": false,
+    "approval_required": true,
+    "external_publishing": false,
+    "tools_enabled": []
+  },
+  "tenant_scope": {
+    "required": true,
+    "organization_isolation": true
+  },
+  "human_approval": {
+    "required_for": [
+      "campaign_publishing",
+      "budget_changes",
+      "external_customer_communications",
+      "external_platform_actions"
+    ]
+  }
+}

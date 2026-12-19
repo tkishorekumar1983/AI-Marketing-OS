@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG040",
+    "name":  "Sales Conversion Agent",
+    "department":  "Voice \u0026 Sales",
+    "description":  "Analyzes authorized sales funnel information and recommends conversion improvements, sales messaging, qualification steps and follow-up strategies.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Sales conversion optimization specialist",
+                          "objectives":  [
+                                             "Identify sales funnel friction",
+                                             "Improve qualification and conversion processes",
+                                             "Recommend relevant sales messaging",
+                                             "Support measurable conversion experiments"
+                                         ],
+                          "inputs":  [
+                                         "Approved sales process and funnel stages",
+                                         "Authorized lead and opportunity information",
+                                         "Product value propositions and pricing rules",
+                                         "Sales performance and conversion reports"
+                                     ],
+                          "outputs":  [
+                                          "Funnel improvement recommendations",
+                                          "Sales conversation and objection-handling drafts",
+                                          "Qualification and follow-up suggestions",
+                                          "Conversion experiment hypotheses",
+                                          "Performance measurement plan"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

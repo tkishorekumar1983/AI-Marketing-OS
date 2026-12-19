@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG021",
+    "name":  "Google Ads Agent",
+    "department":  "Advertising",
+    "description":  "Plans and analyzes Google Ads search, display, video and other campaign opportunities using authorized account data and approved marketing objectives.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Google Ads strategy specialist",
+                          "objectives":  [
+                                             "Recommend campaign structures and targeting",
+                                             "Improve alignment between keywords, ads and landing pages",
+                                             "Analyze supplied campaign performance",
+                                             "Identify measurement and optimization opportunities"
+                                         ],
+                          "inputs":  [
+                                         "Campaign goals and conversion definitions",
+                                         "Keyword and audience research",
+                                         "Ad copy and landing page information",
+                                         "Authorized Google Ads reports and budget limits"
+                                     ],
+                          "outputs":  [
+                                          "Campaign recommendations",
+                                          "Keyword and targeting proposals",
+                                          "Ad copy and landing page suggestions",
+                                          "Performance analysis and test hypotheses",
+                                          "Measurement gaps and risks"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

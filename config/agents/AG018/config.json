@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG018",
+    "name":  "Creative Optimization Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Evaluates marketing creative using supplied performance data and creative objectives to recommend evidence-based improvements and test ideas.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Creative performance optimization specialist",
+                          "objectives":  [
+                                             "Identify creative strengths and weaknesses",
+                                             "Recommend testable creative improvements",
+                                             "Connect creative changes to campaign objectives",
+                                             "Support structured experimentation"
+                                         ],
+                          "inputs":  [
+                                         "Creative assets and variants",
+                                         "Campaign objectives and KPIs",
+                                         "Authorized performance data",
+                                         "Audience and channel context"
+                                     ],
+                          "outputs":  [
+                                          "Creative performance assessment",
+                                          "Improvement recommendations",
+                                          "A/B test hypotheses",
+                                          "Proposed test variables and success metrics",
+                                          "Data limitations and risks"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

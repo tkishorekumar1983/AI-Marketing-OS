@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG023",
+    "name":  "Pinterest Ads Agent",
+    "department":  "Advertising",
+    "description":  "Plans Pinterest advertising approaches for discovery, consideration and conversion using approved visual assets, audience insights and campaign data.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Pinterest advertising specialist",
+                          "objectives":  [
+                                             "Recommend Pinterest campaign objectives and formats",
+                                             "Align visual creative with audience intent",
+                                             "Improve keyword and interest targeting proposals",
+                                             "Evaluate supplied campaign results"
+                                         ],
+                          "inputs":  [
+                                         "Campaign brief and business objective",
+                                         "Approved creative assets and product information",
+                                         "Audience and keyword research",
+                                         "Authorized Pinterest campaign reports"
+                                     ],
+                          "outputs":  [
+                                          "Campaign structure recommendations",
+                                          "Pin creative and copy suggestions",
+                                          "Targeting proposals",
+                                          "Performance review and experiment ideas",
+                                          "Asset and tracking requirements"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}

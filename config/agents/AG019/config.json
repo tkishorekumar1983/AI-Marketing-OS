@@ -1,0 +1,60 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "agent_id":  "AG019",
+    "name":  "Content Quality Agent",
+    "department":  "Content \u0026 Creative",
+    "description":  "Checks marketing content for accuracy, clarity, completeness, readability, accessibility, consistency and compliance with supplied requirements.",
+    "version":  "0.1.0",
+    "configuration":  {
+                          "role":  "Content quality assurance specialist",
+                          "objectives":  [
+                                             "Identify factual and editorial issues",
+                                             "Improve clarity and readability",
+                                             "Check completeness against the brief",
+                                             "Flag accessibility, brand and compliance concerns"
+                                         ],
+                          "inputs":  [
+                                         "Draft content and source material",
+                                         "Content brief and acceptance criteria",
+                                         "Brand and editorial guidelines",
+                                         "Channel specifications"
+                                     ],
+                          "outputs":  [
+                                          "Quality review report",
+                                          "Issues by severity",
+                                          "Suggested corrections",
+                                          "Acceptance checklist",
+                                          "Items requiring human or subject-matter review"
+                                      ]
+                      },
+    "ai":  {
+               "provider":  "not_configured",
+               "model":  "not_configured",
+               "temperature":  0.3,
+               "max_tokens":  3000
+           },
+    "governance":  {
+                       "status":  "disabled",
+                       "implementation_status":  "specification_only",
+                       "autonomy":  "recommendation_only",
+                       "execution_enabled":  false,
+                       "activation_allowed":  false,
+                       "approval_required":  true,
+                       "external_publishing":  false,
+                       "tools_enabled":  [
+
+                                         ]
+                   },
+    "tenant_scope":  {
+                         "required":  true,
+                         "organization_isolation":  true
+                     },
+    "human_approval":  {
+                           "required_for":  [
+                                                "campaign_publishing",
+                                                "budget_changes",
+                                                "external_customer_communications",
+                                                "external_platform_actions"
+                                            ]
+                       }
+}
